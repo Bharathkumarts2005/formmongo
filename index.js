@@ -7,8 +7,10 @@ let port = 2005
 let body = require("body-parser")
 app.use(body.json())
 let mongoose = require("mongoose")
+let cors = require("cors")
 
 app.use(body.json())
+app.use(cors())
 mongoose.connect("mongodb+srv://bharath:root@cluster0.wk09ip0.mongodb.net/?appName=Cluster0").then(()=>{
 console.log("db connected")
 })
