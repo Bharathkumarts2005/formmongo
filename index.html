@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <form action="" id="form">
+        <input type="text" id="name"> <br>
+        <input type="email" id="email"> <br>
+        <input type="password" id="password"><br>
+        <input type="number" id="age">
+        <input type="submit">
+
+    </form>
+    <script>
+        let form = document.getElementById("form").addEventListener("submit",async(e)=>{
+            e.preventDefault()
+            let name=document.getElementById("name").value
+            let email=document.getElementById("email").value
+             let password=document.getElementById("password").value
+            let age=document.getElementById("age").value
+            let payload ={Name:name,Email:email,Password:password,Age:age}
+            let res = await axios.post("http://localhost:2005/signup",payload).then((res)=>{
+                console.log(res.data.data)
+            }).catch((err)=>{
+                console.log(err)
+            })
+        })
+
+        function getting(){
+            axios.get("http://localhost:2005/get").then((res)=>{
+                 console.log(res.data.data)
+            }).catch((err)=>{
+                console.log(err)
+            })
+        }
+        getting()
+    </script>
+</body>
+</html>

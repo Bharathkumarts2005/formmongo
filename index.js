@@ -1,3 +1,6 @@
+
+
+
 let express = require("express")
 let app = express()
 let port = 2005
@@ -30,8 +33,8 @@ app.get("/get",async(req,res)=>{
 })
 
 app.put("/puts/:id",async(req,res)=>{
-    let {id} = req.params
-    let data = await signup.findByIdAndUpdate{id}
+    let { id } = req.params
+    let data = await signup.findByIdAndUpdate(id)
     data.Name = req.body.Name
     await data.save()
     res.json({msg:"data update sucessfully",data})
@@ -39,7 +42,7 @@ app.put("/puts/:id",async(req,res)=>{
 
 app.delete("/del/:id",async(req,res)=>{
       let {id} = req.params
-    let data = await signup.findByIdAndDelete{id}
+    let data = await signup.findByIdAndDelete(id)
      res.json({msg:"data deleted",data})
 })
 
