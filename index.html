@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
 </head>
 <body>
      <form action="" id="form">
@@ -22,7 +24,7 @@
              let password=document.getElementById("password").value
             let age=document.getElementById("age").value
             let payload ={Name:name,Email:email,Password:password,Age:age}
-            let res = await axios.post("http://localhost:2005/signup",payload).then((res)=>{
+            let res = await axios.post("https://json-vtv8.onrender.com/signup",payload).then((res)=>{
                 console.log(res.data.data)
             }).catch((err)=>{
                 console.log(err)
@@ -30,7 +32,7 @@
         })
 
         function getting(){
-            axios.get("http://localhost:2005/get").then((res)=>{
+            axios.get("https://json-vtv8.onrender.com/get").then((res)=>{
                  console.log(res.data.data)
             }).catch((err)=>{
                 console.log(err)
