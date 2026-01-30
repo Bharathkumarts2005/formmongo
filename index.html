@@ -12,7 +12,7 @@
         <input type="text" id="name"> <br>
         <input type="email" id="email"> <br>
         <input type="password" id="password"><br>
-        <input type="number" id="age">
+        <input type="number" id="age"><br>
         <input type="submit">
 
     </form>
@@ -24,7 +24,7 @@
              let password=document.getElementById("password").value
             let age=document.getElementById("age").value
             let payload ={Name:name,Email:email,Password:password,Age:age}
-            let res = await axios.post("https://json-vtv8.onrender.com/signup",payload).then((res)=>{
+            let res = await axios.post("https://kumar-o6tr.onrender.com/signup",payload).then((res)=>{
                 console.log(res.data.data)
             }).catch((err)=>{
                 console.log(err)
@@ -32,7 +32,7 @@
         })
 
         function getting(){
-            axios.get("https://json-vtv8.onrender.com/get").then((res)=>{
+            axios.get("https://kumar-o6tr.onrender.com/get").then((res)=>{
                  console.log(res.data.data)
             }).catch((err)=>{
                 console.log(err)
